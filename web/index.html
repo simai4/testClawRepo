@@ -7,42 +7,52 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="app">
-      <section class="card">
-        <h1>Calculator</h1>
-        <p class="subtitle">The browser only sends data. The backend does all math.</p>
+    <main class="shell">
+      <section class="calculator" aria-label="Calculator">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Standard</p>
+            <h1>Calculator</h1>
+          </div>
+          <div class="status-dot" aria-hidden="true"></div>
+        </header>
 
-        <form id="calculator-form" class="form">
-          <label>
-            First number
-            <input id="a" name="a" type="number" step="any" required />
-          </label>
+        <section class="display-panel">
+          <div id="expression" class="expression" aria-live="polite">&nbsp;</div>
+          <output id="result" class="result" aria-live="polite">0</output>
+          <p id="message" class="message">Ready</p>
+        </section>
 
-          <label>
-            Operation
-            <select id="operation" name="operation" required>
-              <option value="+">+</option>
-              <option value="-">-</option>
-              <option value="*">*</option>
-              <option value="/">/</option>
-              <option value="%">%</option>
-            </select>
-          </label>
+        <section class="pad" aria-label="Keypad">
+          <div class="key-row utility-row">
+            <button type="button" class="key utility" data-action="clear-all">C</button>
+            <button type="button" class="key utility" data-action="backspace">⌫</button>
+            <button type="button" class="key utility" data-action="percent">%</button>
+            <button type="button" class="key operator" data-action="operation" data-value="/">÷</button>
+          </div>
 
-          <label>
-            Second number
-            <input id="b" name="b" type="number" step="any" required />
-          </label>
+          <div class="key-grid">
+            <button type="button" class="key number" data-action="digit" data-value="7">7</button>
+            <button type="button" class="key number" data-action="digit" data-value="8">8</button>
+            <button type="button" class="key number" data-action="digit" data-value="9">9</button>
+            <button type="button" class="key operator" data-action="operation" data-value="*">×</button>
 
-          <button type="submit">Calculate</button>
-        </form>
+            <button type="button" class="key number" data-action="digit" data-value="4">4</button>
+            <button type="button" class="key number" data-action="digit" data-value="5">5</button>
+            <button type="button" class="key number" data-action="digit" data-value="6">6</button>
+            <button type="button" class="key operator" data-action="operation" data-value="-">−</button>
 
-        <div class="result-box">
-          <span class="result-label">Result</span>
-          <output id="result">—</output>
-        </div>
+            <button type="button" class="key number" data-action="digit" data-value="1">1</button>
+            <button type="button" class="key number" data-action="digit" data-value="2">2</button>
+            <button type="button" class="key number" data-action="digit" data-value="3">3</button>
+            <button type="button" class="key operator" data-action="operation" data-value="+">+</button>
 
-        <p id="message" class="message" aria-live="polite"></p>
+            <button type="button" class="key number wide" data-action="toggle-sign">±</button>
+            <button type="button" class="key number" data-action="digit" data-value="0">0</button>
+            <button type="button" class="key number" data-action="decimal">.</button>
+            <button type="button" class="key equals" data-action="calculate">=</button>
+          </div>
+        </section>
       </section>
     </main>
 
