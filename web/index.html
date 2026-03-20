@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <h1>Calculator</h1>
+        <p class="subtitle">The browser only sends data. The backend does all math.</p>
+
+        <form id="calculator-form" class="form">
+          <label>
+            First number
+            <input id="a" name="a" type="number" step="any" required />
+          </label>
+
+          <label>
+            Operation
+            <select id="operation" name="operation" required>
+              <option value="+">+</option>
+              <option value="-">-</option>
+              <option value="*">*</option>
+              <option value="/">/</option>
+              <option value="%">%</option>
+            </select>
+          </label>
+
+          <label>
+            Second number
+            <input id="b" name="b" type="number" step="any" required />
+          </label>
+
+          <button type="submit">Calculate</button>
+        </form>
+
+        <div class="result-box">
+          <span class="result-label">Result</span>
+          <output id="result">—</output>
+        </div>
+
+        <p id="message" class="message" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
